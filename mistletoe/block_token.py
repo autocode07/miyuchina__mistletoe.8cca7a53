@@ -208,9 +208,6 @@ class Quote(BlockToken):
     """
     Quote token. (["> # heading\\n", "> paragraph\\n"])
     """
-    def __init__(self, parse_buffer):
-        # span-level tokenizing happens here.
-        self.children = tokenizer.make_tokens(parse_buffer)
 
     @staticmethod
     def start(line):
@@ -218,6 +215,9 @@ class Quote(BlockToken):
         if len(line) - len(stripped) > 3:
             return False
         return stripped.startswith('>')
+    def __init__(self, parse_buffer):
+        # span-level tokenizing happens here.
+        self.children = tokenizer.make_tokens(parse_buffer)
 
     @classmethod
     def read(cls, lines):
