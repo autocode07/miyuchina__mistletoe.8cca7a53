@@ -706,29 +706,6 @@ class Footnote(BlockToken):
         return None
 
     @classmethod
-    def start(cls, line):
-        return line.lstrip().startswith('[')
-
-    @classmethod
-    def read(cls, lines):
-        line_buffer = []
-        next_line = lines.peek()
-        while next_line is not None and next_line.strip() != '':
-            line_buffer.append(next(lines))
-            next_line = lines.peek()
-        string = ''.join(line_buffer)
-        offset = 0
-        matches = []
-        while offset < len(string) - 1:
-            match_info = cls.match_reference(lines, string, offset)
-            if match_info is None:
-                break
-            offset, match = match_info
-            matches.append(match)
-        cls.append_footnotes(matches, _root_node)
-        return matches or None
-
-    @classmethod
     def match_reference(cls, lines, string, offset):
         match_info = cls.match_link_label(string, offset)
         if not match_info:
