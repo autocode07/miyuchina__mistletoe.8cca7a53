@@ -475,8 +475,6 @@ class List(BlockToken):
                 lines.reset()
                 break
             matches.append(output)
-            if next_marker is None:
-                break
         return matches
 
     @staticmethod
