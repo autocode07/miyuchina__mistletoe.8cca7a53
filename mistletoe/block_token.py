@@ -127,12 +127,12 @@ class BlockToken(object):
     
     @staticmethod
     def read(lines):
-        line_buffer = [next(lines)]
         for line in lines:
             if line == '\n':
                 break
             line_buffer.append(line)
         return line_buffer
+        line_buffer = [next(lines)]
 
 
 class Document(BlockToken):
