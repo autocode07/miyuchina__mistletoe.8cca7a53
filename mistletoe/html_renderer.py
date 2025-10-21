@@ -131,17 +131,8 @@ class HTMLRenderer(BaseRenderer):
         return template.format(attr=attr, inner=inner)
 
     def render_list(self, token):
-        template = '<{tag}{attr}>\n{inner}\n</{tag}>'
-        if token.start is not None:
-            tag = 'ol'
-            attr = ' start="{}"'.format(token.start) if token.start != 1 else ''
-        else:
-            tag = 'ul'
-            attr = ''
-        self._suppress_ptag_stack.append(not token.loose)
-        inner = '\n'.join([self.render(child) for child in token.children])
-        self._suppress_ptag_stack.pop()
-        return template.format(tag=tag, attr=attr, inner=inner)
+        """TODO: Implement this function"""
+        pass
 
     def render_list_item(self, token):
         if len(token.children) == 0:

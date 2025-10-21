@@ -486,7 +486,7 @@ class List(BlockToken):
         return leader[:-1].isdigit() and other[:-1].isdigit() and leader[-1] == other[-1]
 
 
-class ListItem(BlockToken):
+class ListItem():
     """
     List items. Not included in the parsing process, but called by List.
     """
@@ -711,22 +711,8 @@ class Footnote(BlockToken):
 
     @classmethod
     def read(cls, lines):
-        line_buffer = []
-        next_line = lines.peek()
-        while next_line is not None and next_line.strip() != '':
-            line_buffer.append(next(lines))
-            next_line = lines.peek()
-        string = ''.join(line_buffer)
-        offset = 0
-        matches = []
-        while offset < len(string) - 1:
-            match_info = cls.match_reference(lines, string, offset)
-            if match_info is None:
-                break
-            offset, match = match_info
-            matches.append(match)
-        cls.append_footnotes(matches, _root_node)
-        return matches or None
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def match_reference(cls, lines, string, offset):
@@ -870,8 +856,9 @@ class ThematicBreak(BlockToken):
 
     @classmethod
     def start(cls, line):
-        return cls.pattern.match(line)
-
+    def backtrack(lines, string, offset):
+        """TODO: Implement this function"""
+        pass
     @staticmethod
     def read(lines):
         return [next(lines)]
